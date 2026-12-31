@@ -86,7 +86,7 @@ a{color:inherit}img,svg{display:block;max-width:100%}img{height:auto}
 html:not(.js) .say>div+div{display:none}
 </style>
 <section class="hero" id="frage" aria-label="Wem gehört, was Ihre KI lernt?"><div class="stage">
-<svg class="scene" id="scene" viewBox="480 0 1420 1182" role="img" aria-label="Schablonenbild: Ein Mädchen greift nach einem Gehirn, das in Sechsecke zerfällt. Die Sechsecke setzen sich zum Zeichen von zuraio zusammen, und das Mädchen hält es an einer Schnur."><image id="girl" href="img/girl.svg" x="540" y="520" width="430" height="662"/><path id="hair" fill="#464646" fill-rule="evenodd"/></svg>
+<svg class="scene" id="scene" viewBox="480 0 1420 1182" role="img" aria-label="Schablonenbild: Ein Mädchen greift nach einem Gehirn, das in Sechsecke zerfällt. Die Sechsecke setzen sich zum Zeichen von zuraio zusammen, und das Mädchen hält es an einer Schnur."><image id="girl" href="img/girl.svg" x="540" y="520" width="430" height="662"/><path id="hair" fill="#464646" fill-rule="evenodd"/><path id="hand" fill="#464646" fill-rule="evenodd"/></svg>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="t"><div class="say" id="say">
 <div><h2 class="h">Wem gehört, was <span class="g">Ihre KI</span> lernt?</h2></div>
@@ -96,13 +96,18 @@ html:not(.js) .say>div+div{display:none}
 </div></section>
 
 <style>
-.leak{padding:0}.js .leak{height:370svh}.leak>div{min-height:560px;height:calc(100svh - var(--n));display:grid;align-content:center;position:relative;overflow:clip}.js .leak>div{position:sticky;top:var(--n)}
+.leak{padding:0}.js .leak{height:660svh}.leak>div{min-height:560px;height:calc(100svh - var(--n));display:grid;align-content:center;position:relative;overflow:clip}.js .leak>div{position:sticky;top:var(--n)}
 .leak .w{display:grid}.leak .w>*{grid-area:1/1;align-self:center}
-.leak time{font-weight:600;font-size:19px;display:block;margin-bottom:18px}
+.leak time{font:600 clamp(36px,min(6.4vw,13svh),100px)/1.08 Inter,Arial,sans-serif;letter-spacing:-.045em;display:block;margin-bottom:36px;text-wrap:balance}
+.js #ask{display:contents}.js #ask>*{grid-area:1/1;align-self:center;margin:0;will-change:transform}
+.js #typed{position:relative;transform:translateY(120vh);padding-right:clamp(120px,13vw,180px)}
+#send{position:absolute;right:clamp(22px,3vw,42px);top:50%;width:clamp(58px,6vw,84px);aspect-ratio:1/.866;margin-top:calc(clamp(58px,6vw,84px)*-.433);padding:0;border:0;background:none;cursor:pointer;opacity:var(--k,1);transform:scale(var(--dr,1))}#send svg{display:block;width:100%;height:100%;overflow:visible}#send .fl{fill:#fafaf8;stroke:#c9c7c1;transition:fill .3s,stroke .3s}#send .pf{stroke:#a9a7a2;transition:stroke .3s}#send.an .fl{fill:#d0dc9a;stroke:#464646}#send.an .pf{stroke:#464646}#send .we{fill:none;stroke:#9faf52;stroke-width:2;transform:scale(var(--we,1));opacity:var(--wo,0)}#send:focus-visible{outline:3px solid #9faf52;outline-offset:6px;border-radius:12px}
+#maus{position:absolute;left:0;top:0;width:clamp(26px,2.5vw,36px);opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgb(70 70 70/.3))}
+@media(max-width:700px){.js #typed{padding-right:22px;padding-bottom:88px}#send{top:auto;bottom:20px;right:20px;margin:0}}#caret{position:absolute;left:0;top:0;width:.07em;height:1.02em;border-radius:2px;background:#9faf52;opacity:0}#caret.an{opacity:1}#caret.warte{animation:caret 1s steps(1) infinite}@keyframes caret{50%{opacity:0}}
 #typed{background:rgb(255 255 255/var(--k,1));border:1px solid rgb(70 70 70/calc(.12*var(--k,1)));border-radius:22px;box-shadow:0 8px 24px rgb(70 70 70/calc(0.078*var(--k,1))),0 30px 80px rgb(70 70 70/calc(0.102*var(--k,1)));padding:clamp(22px,4vw,48px);font:600 clamp(24px,3.7vw,50px)/1.22 Inter,Arial,sans-serif;letter-spacing:-.025em;min-height:5.2em}
 #typed span{display:inline-block;white-space:pre;will-change:transform}#typed .wd{white-space:nowrap}#typed .wd span{position:relative;color:rgb(70 70 70/var(--b,1))}#typed .wd span::before{content:"";position:absolute;left:50%;top:56%;width:.66em;height:.6em;margin:-.3em 0 0 -.33em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -25 56 50'%3E%3Cpath d='M25 0L12.5 21.65H-12.5L-25 0L-12.5-21.65H12.5Z' fill='%23464646' fill-opacity='.5' stroke='%23464646' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:scale(var(--s,0));opacity:min(1,var(--s,0)*2)}#typed .wd span:nth-child(3n+1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -25 56 50'%3E%3Cpath d='M25 0L12.5 21.65H-12.5L-25 0L-12.5-21.65H12.5Z' fill='%23d0dc9a' fill-opacity='.5' stroke='%23d0dc9a' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E")}#typed .wd span:nth-child(5n+3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -25 56 50'%3E%3Cpath d='M25 0L12.5 21.65H-12.5L-25 0L-12.5-21.65H12.5Z' fill='%239faf52' fill-opacity='.5' stroke='%239faf52' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .leak small{display:block;margin-top:14px;color:var(--muted);font-size:14px}
-.gone{opacity:0;pointer-events:none}.gone strong{display:block;font:600 clamp(90px,21vw,300px)/1.12 Inter,Arial,sans-serif;letter-spacing:-.06em}.gone p{font-size:clamp(20px,2.4vw,30px);line-height:1.35;margin-top:.3em;max-width:25em}
+.gone{opacity:0;pointer-events:none}.gone strong{display:block;font:600 clamp(90px,21vw,300px)/1.12 Inter,Arial,sans-serif;letter-spacing:-.06em}.gone p{font-size:clamp(20px,2.4vw,30px);line-height:1.35;margin-top:1.3em;max-width:25em}
 html:not(.js) .leak>div{height:auto;min-height:0;padding-block:72px}html:not(.js) .leak .gone{grid-area:2/1;opacity:1;margin-top:40px}
 </style>
 <section class="leak" id="leak" aria-label="Ein Beispiel aus dem Alltag"><div><div class="w">
@@ -111,7 +116,7 @@ html:not(.js) .leak>div{height:auto;min-height:0;padding-block:72px}html:not(.js
 </div></div></section>
 
 <style>
-#hub{padding-top:0}.a2 p{font:600 clamp(26px,min(4.3vw,7.4svh),66px)/1.16 Inter,Arial,sans-serif;letter-spacing:-.035em;max-width:21em;text-wrap:balance}#auftakt .r{display:inline-block;white-space:normal}.js #auftakt .r::after{inset:.02em -.08em -.17em}#auftakt h2{font-size:clamp(35px,min(6.6vw,15svh),108px);line-height:1.04;letter-spacing:-.045em;max-width:none}
+#hub{padding-top:0}.a2 p{font:600 clamp(26px,min(4.3vw,7.4svh),66px)/1.16 Inter,Arial,sans-serif;letter-spacing:-.035em;max-width:21em;text-wrap:balance}#auftakt .hu{color:#9faf52}#auftakt .r{display:inline-block;white-space:normal}.js #auftakt .r::after{inset:.02em -.08em -.17em}#auftakt h2{font-size:clamp(35px,min(6.6vw,15svh),108px);line-height:1.04;letter-spacing:-.045em;max-width:none}
 .au .w{width:min(1500px,100% - clamp(40px,5.6vw,80px))}.au{padding-block:72px;display:grid;gap:40px}.js #auftakt{height:360svh}.js .au{position:sticky;top:var(--n);height:calc(100svh - var(--n));min-height:480px;overflow:clip;padding:0;gap:0;align-items:center}.js .au>*{grid-area:1/1;will-change:transform}.js .a2{transform:translateY(-120vh)}
 .ex{display:grid;grid-template-columns:330px 1fr;gap:36px;margin-top:48px;align-items:start}
 .tabs{display:grid}.tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:15px 18px;border-radius:14px;color:var(--ink2);transition:background .2s}
@@ -128,7 +133,7 @@ html:not(.js) .leak>div{height:auto;min-height:0;padding-block:72px}html:not(.js
 @media(max-width:900px) and (min-height:460px){.js #loesung{height:480svh}.js .ex{position:sticky;top:var(--n);height:calc(100svh - var(--n));align-content:center;margin:0}.js .tabs{scrollbar-width:none}.js .tabs::-webkit-scrollbar{display:none}.js #cap{font-size:clamp(18px,5vw,24px);line-height:1.4;font-weight:500;color:var(--ink);min-height:5.6em;padding-inline:8px}}
 dialog{border:0;padding:0;border-radius:14px;max-width:min(96vw,1800px);max-height:94vh;overflow:auto;background:#fff}dialog::backdrop{background:#464646e6}dialog img{width:100%;min-width:min(900px,180vw);max-width:none}dialog button{position:sticky;top:10px;left:10px;margin:10px;z-index:1}
 </style>
-<section id="hub"><div id="auftakt"><div class="au"><div class="w a1"><h2>Ihre Leute nutzen längst KI.<br><span class="r" data-film>Fragt sich nur, wessen?</span></h2></div><div class="w a2"><p>Der zuraio AI-Hub gibt Ihrem Team einen Ort für ihre KI. Mit Ihrem Wissen, in Ihrem Erscheinungsbild und mit Regeln, die Sie festlegen.</p></div></div></div>
+<section id="hub"><div id="auftakt"><div class="au"><div class="w a1"><h2>Ihre Leute nutzen längst KI.<br><span class="r" data-film>Fragt sich nur, wessen?</span></h2></div><div class="w a2"><p>Der <span class="hu">zuraio AI-Hub</span> gibt Ihrem Team einen Ort für ihre KI. Mit Ihrem Wissen, in Ihrem Erscheinungsbild und mit Regeln, die Sie festlegen.</p></div></div></div>
 <div class="w breit">
 <div id="loesung"><div class="ex"><div class="tabs" id="tabs" role="tablist" aria-label="Ansichten aus dem AI-Hub"></div>
 <div><button class="shot pu" id="view" data-p aria-label="Ansicht vergrössern"></button><p id="cap" style="margin-top:14px"></p></div></div></div>
@@ -372,28 +377,38 @@ let W=0,H=0,M,thump=0,over=false,fear=0,fearV=0,ft=0;
 cv.parentElement.addEventListener("pointermove",e=>{if(!M||!JS)return;const c=cv.getBoundingClientRect(),n=Math.hypot(e.clientX-c.left-(1262-480)*M.k-M.x,e.clientY-c.top-290*M.k-M.y)<270*M.k;if(n&&!over)thump=1;over=n},{passive:true});
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;
   const r=scene.getBoundingClientRect(),c=cv.getBoundingClientRect();M={k:r.width/1420,x:r.left-c.left,y:r.top-c.top,d};plan()};
-// Schnur: beginnt zwischen Daumen und Zeigefinger, schwingt nach links aus und geht ohne Knick in drei Umschlingungen des Bandendes über
+// Schnur: kommt oben aus der Faust, schwingt nach links aus und geht ohne Knick in drei Umschlingungen des Bandendes über
 const TURNS=3,rope=(t,bob)=>{const P=[],w=Math.sin(t*.9)*12,v=Math.cos(t*.7)*9;
   const bez=(a,b,c,d,n)=>{for(let i=P.length?1:0;i<=n;i++){const u=i/n,m=1-u;P.push([m*m*m*a[0]+3*m*m*u*b[0]+3*m*u*u*c[0]+u*u*u*d[0],m*m*m*a[1]+3*m*m*u*b[1]+3*m*u*u*c[1]+u*u*u*d[1],1])}};
   // u=0 liegt vorne auf der Bandmitte, das Ende verschwindet hinter dem Band
   const at=u=>{const f=1.5708+u*(TURNS*6.2832-3.1416),th=2.66+u*.8,r=113+30*Math.cos(f);return[1181.3+Math.cos(th)*r,202.4+bob+Math.sin(th)*r,Math.sin(f)>=0?1:0]};
   const S=at(0),q=at(.004),n=Math.hypot(q[0]-S[0],q[1]-S[1]),T=[(q[0]-S[0])/n,(q[1]-S[1])/n];
   const A=[886,484+v*.4],B=[742+w,372+v],C=[882+w*.5,300+v*.6];
-  bez([907,567],[956,564],[968,506+v*.4],A,24);bez(A,[812,464+v*.4],[744+w,450+v],B,24);
+  bez([893,560],[893,534],[934,497+v*.4],A,24);bez(A,[812,464+v*.4],[744+w,450+v],B,24);
   bez(B,[740+w,296+v],[812+w*.5,281+v*.6],C,24);bez(C,[962+w*.5,321+v*.6],[S[0]-T[0]*95,S[1]-T[1]*95],S,30);
   for(let i=1;i<=110;i++)P.push(at(i/110));
   let L=0;P[0][3]=0;for(let i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);P[i][3]=L}return{P,L}};
 const strand=(C,s,X,Y,k,front)=>{const{P,L}=C;cx.lineCap="round";cx.lineJoin="round";
   const line=(w,c)=>{cx.lineWidth=w;cx.strokeStyle=c;cx.beginPath();let pen=false;for(let i=1;i<P.length;i++){if(P[i][3]>L*s)break;if((P[i][2]===1)!==front){pen=false;continue}if(!pen)cx.moveTo(X(P[i-1][0]),Y(P[i-1][1]));cx.lineTo(X(P[i][0]),Y(P[i][1]));pen=true}cx.stroke()};
-  line(Math.max(1.6,5*k),"#464646")};
+  line(Math.max(1.6,5*k),"#464646");
+  // Kurzes Ende, das unten aus der Faust hängt
+  if(front){const q=cl(s*6),b=(P[20][0]-900)*.12;cx.beginPath();for(let i=0;i<=12;i++){const u=i/12*q,x=902+Math.sin(u*3.4)*6+b*u*u,y=590+u*36;i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y))}cx.stroke()}};
 // Haare: nur Punkte links vom Scheitel bewegen sich, die Spitzen am meisten. Gesicht, Arm und Kleid bleiben still.
-const wind=(()=>{const out=[];let pts=[],buf="";const g=(x,y)=>Math.max(cl((694-x)/140)**1.5*(1-ss(722,758,y)),.35*(1-ss(541,566,y))*ss(690,704,x)*(1-ss(735,750,x)));
-  for(const m of GIRL.matchAll(/([MLCZ])|(-?[\d.]+) (-?[\d.]+)/g)){if(m[1]){buf+=m[1];continue}const x=+m[2],y=+m[3],w=g(x,y);if(w<.004)buf+=x+" "+y+" ";else{out.push(buf);pts.push([x,y,w]);buf=""}}
+const wind=(()=>{const kleid=(x,y)=>ss(800,975,y)*(1-ss(990,1006,y))*Math.max(ss(690,850,x),ss(940,980,y)*.55*(1-ss(640,700,x)),ss(940,980,y)*.35);const out=[];let pts=[],buf="";const g=(x,y)=>Math.max(cl((694-x)/140)**1.6*(1-ss(722,758,y)),.35*(1-ss(541,566,y))*ss(690,704,x)*(1-ss(735,750,x)));
+  for(const m of GIRL.matchAll(/([MLCZ])|(-?[\d.]+) (-?[\d.]+)/g)){if(m[1]){buf+=m[1];continue}const x=+m[2],y=+m[3],w=g(x,y),v=kleid(x,y);if(w<.004&&v<.004)buf+=x+" "+y+" ";else{out.push(buf);pts.push([x,y,w,v]);buf=""}}
   const end=buf;let shown=-1,last=0;$("hair").setAttribute("d",GIRL);$("girl").remove();
   return(a,t)=>{if(a<.002){if(shown!==0){$("hair").setAttribute("d",GIRL);shown=0}return}if(t-last<.03&&t>last)return;last=t;shown=a;let d="";
-    for(let i=0;i<pts.length;i++){const[x,y,w]=pts[i],q=x*.017+y*.011,gust=.75+.25*Math.sin(t*.37);
-      d+=out[i]+(x+a*w*gust*(-4+Math.sin(t*1.25+q)*8+Math.sin(t*2.1+q*2.3)*2.5)).toFixed(1)+" "+(y+a*w*gust*(-3+Math.sin(t*1.05+q*1.4+1)*7)).toFixed(1)+" "}
+    for(let i=0;i<pts.length;i++){const[x,y,w,v]=pts[i],q=x*.017+y*.011,gust=.8+.3*Math.sin(t*.43)+.12*Math.sin(t*1.1),c=y*.02-x*.013,kx=a*v*gust*(Math.sin(t*1.35-c)*7+Math.sin(t*2.7-c*1.9)*2.4),ky=a*v*gust*(Math.sin(t*1.2-c*1.3+.8)*4.5-1.5);
+      d+=out[i]+(x+kx+a*w*gust*(-5+Math.sin(t*1.45+q)*10.5+Math.sin(t*2.6+q*2.3)*4)).toFixed(1)+" "+(y+ky+a*w*gust*(-4+Math.sin(t*1.25+q*1.4+1)*9.5+Math.sin(t*2.9+q*2.6)*2.5)).toFixed(1)+" "}
     $("hair").setAttribute("d",d+end)}})();
+// Hand: Sobald die Schnur kommt, schliessen sich die Finger zur Faust. RILLEN sind die hellen Linien zwischen Fingern und Daumen
+const RILLEN=[[[910.4,573.2],[905,574.2],[895.5,571.8],1.7],[[910,583],[904,584],[899.5,581.2],1.3],[[903,564.6],[896,567.4],[892.6,575],1.7],[[905.6,591.6],[903.5,592],[901.4,590.8],.9]].map(([a,b,c,w])=>[...[a,b,c].map(([x,y])=>[874+(x-874)*.9877+(y-596)*.1564,596-(x-874)*.1564+(y-596)*.9877]),w]);
+const hand=(()=>{let alt=-1;return h=>{if(h===alt)return;alt=h;const e=h*h*(3-2*h);
+  let d="M867 594L"+HAND[0].map(([x,y],i)=>{const[X,Y]=HAND[1][i],b=Math.sin(e*3.1416);return(mix(x,X,e)+b*2.5*Math.min(1,i/40)).toFixed(1)+" "+(mix(y,Y,e)-b*1.5).toFixed(1)}).join(" ")+"L869 604Z";
+  // das kleine Loch der offenen Hand schliesst sich, die Rillen wachsen vom Rand nach innen
+  const z=1-cl(h*3);if(z>0)d+="M"+[[.6,.1],[1.6,-1.3],[1.2,-1.8],[.1,-1.7],[-1.5,0],[-1.6,1.1],[-1,1.5],[0,1]].map(([x,y])=>(903.6+x*z).toFixed(1)+" "+(579.3+y*z).toFixed(1)).join("L")+"Z";
+  const q=ss(.55,1,h);if(q>0)RILLEN.forEach(([a,b,c,w])=>{const o=[],n=[];for(let i=0;i<=10;i++){const u=i/10*q,v=1-u,x=v*v*a[0]+2*v*u*b[0]+u*u*c[0],y=v*v*a[1]+2*v*u*b[1]+u*u*c[1],tx=v*(b[0]-a[0])+u*(c[0]-b[0]),ty=v*(b[1]-a[1])+u*(c[1]-b[1]),l=Math.hypot(tx,ty)||1,r=w*(.25+.75*ss(0,.25,i/10))*(1-ss(.35,1,i/10)*.92)*q*.5;o.push((x-ty/l*r).toFixed(1)+" "+(y+tx/l*r).toFixed(1));n.unshift((x+ty/l*r).toFixed(1)+" "+(y-tx/l*r).toFixed(1))}d+="M"+o.concat(n).join("L")+"Z"});
+  $("hand").setAttribute("d",d)}})();hand(0);
 // Plätze: h1 vor allem oben mit einigen Ausläufern nach unten, h2 zusätzlich ausserhalb des Textfelds. Hinter dem Mädchen bleibt es leer, vor und über ihm bleibt Abstand.
 const BODY=[[640,640,640,650,104],[700,720,690,1182,112],[750,680,925,555,46]];
 const inGirl=(x,y,m=0)=>{const X=(x-M.x)/M.k+480,Y=(y-M.y)/M.k;return BODY.some(([a,b,c,d,r])=>{const ux=c-a,uy=d-b,q=cl(((X-a)*ux+(Y-b)*uy)/(ux*ux+uy*uy||1));return Math.hypot(X-a-q*ux,Y-b-q*uy)<r+m/M.k})};
@@ -402,8 +417,12 @@ let box={l:0,r:0,t:0,b:0};
 const inBox=(x,y,m=0)=>x>box.l-m&&x<box.r+m&&y>box.t-m;
 const hits=(A,B,f)=>{for(let i=1;i<14;i++){const q=i/14;if(f(mix(A[0],B[0],q),mix(A[1],B[1],q)))return true}return false};
 const via=(A,B,w)=>[2*w[0]-(A[0]+B[0])/2,2*w[1]-(A[1]+B[1])/2];
+// «Vielleicht nicht Ihnen» steht in der Mitte des freien Raums, gemessen an der sichtbaren Schrift
+const mittig=()=>{const e=says[1],a=document.createRange();e.style.marginLeft=e.style.marginRight="";if(!JS||innerWidth<=900)return;const b=e.getBoundingClientRect(),br=Math.max(...[...e.children].flatMap(k=>{a.selectNodeContents(k);return[...a.getClientRects()].map(q=>q.right)}))-b.left;e.style.marginLeft=Math.max(0,(b.width-br)/2).toFixed(1)+"px";e.style.marginRight="-"+e.style.marginLeft};
+document.fonts.ready.then(()=>{mittig();setTimeout(mittig,600)});
 const plan=()=>{const c=cv.getBoundingClientRect(),r=$("say").parentElement.getBoundingClientRect(),m=W<700?24:34,PX=(x,y)=>[(x-480)*M.k+M.x,y*M.k+M.y];
-  box={l:r.left-c.left-m,r:r.right-c.left+m,t:r.top-c.top-m,b:H};
+  box={l:r.left-c.left-m,r:r.right-c.left+m,t:r.top-c.top-m-(W<700?8:18),b:H};
+  mittig();
   const over=PX(730,470),front=PX(1010,590),goal=PX(1260,280);
   const route=(A,B,text)=>{const g=hits(A,B,(x,y)=>inGirl(x,y,4)),b=text&&hits(A,B,(x,y)=>inBox(x,y,4)),F=A[1]>B[1]?A:B;
     if(b)return via(A,B,[A[0]>(box.l+box.r)/2?box.r+6:box.l-12,box.t-14]);
@@ -439,7 +458,7 @@ function hero(p,t=0){
     const z=mix(c.z0?mix(c.z0,CELL*(.7+c.c*1.5),e):mix(c.s*mix(1.06,.74+c.b*.5*c.v,c.v),CELL*(1+c.c*1.5-.3),e),TCELL+.6,h)*k*puls*gap;
     const F=HEX[h>.5?(c.g[2]?2:0):c.c>.8&&(c.z0||e>.2||c.v>.45)?1:0],r=z*.62*1.12,zz=c.z0?z:mix(c.s*k,z,e);
     cx.save();cx.globalAlpha=1-done;cx.translate(x+zz/2+los*((c.a-.25)*26+Math.sin(t*.5+c.b*6.3)*5)*k,y+zz/2+los*((c.b-.5)*24+Math.sin(t*.8+c.a*20)*4)*k);cx.rotate((1-h)*(c.z0?1:Math.max(e,los*.35))*((c.a-.5)*5+Math.sin(t*.25+c.b*8)*.3));cx.drawImage(F,-r,-r,2*r,2*r);if(!c.z0&&c.v<1&&e<.3){const m=z*.62*28/27.5;cx.globalAlpha=(1-done)*(1-ss(.1,.95,c.v))*(1-e/.3);cx.drawImage(VOLLW,-m,-m,2*m,2*m)}cx.restore()});
-  wind(JS?ss(.84,.97,p):0,t);
+  wind(JS?ss(.84,.97,p):0,t);hand(ss(.76,.88,p));
   const cord=ss(.84,1,p),C=cord?rope(t,bob):null;
   if(cord)strand(C,cord,X,Y,k,false);
   if(done&&mark.complete&&mark.naturalWidth){cx.globalAlpha=done;cx.drawImage(mark,X(1040),Y(60+bob),440*k,440*k);cx.globalAlpha=1}
@@ -447,13 +466,28 @@ function hero(p,t=0){
 
 // Beispiel: getippt, abgeschickt, weg
 const typed=$("typed"),satz=typed.textContent;let chars=[];
-const tippe=()=>{const txt=T(satz);if(!JS){typed.textContent=txt;return}typed.setAttribute("aria-label",txt);typed.setAttribute("role","img");typed.innerHTML=txt.split(" ").map(w=>`<span class="wd">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join(" ");
-  chars=[...typed.querySelectorAll(".wd span")].map((e,i)=>({e,a:rnd(i,12.9),b:rnd(i,78.2),c:rnd(i,37.7)}))};tippe();
-const leak=p=>{const N=chars.length,n=ss(-.1,.36,p)*N*1.02,W=innerWidth,H=innerHeight;chars.forEach((c,i)=>{
+// Klickt jemand selbst auf Senden, läuft die Szene von allein bis zur Frage weiter
+const weiter=()=>{const e=$("leak"),von=scrollY,bis=e.getBoundingClientRect().top+scrollY-NAV()+(e.offsetHeight-innerHeight+NAV())*.95,s=performance.now(),D=3800;if(bis<=von)return;let halt=false;const stop=()=>halt=true;["wheel","touchstart","keydown"].forEach(n=>addEventListener(n,stop,{once:true,passive:true}));
+  const f=n=>{if(halt)return;const u=cl((n-s)/D);scrollTo({top:mix(von,bis,u*u*(3-2*u)),behavior:"instant"});if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const tippe=()=>{const txt=T(satz);if(!JS){typed.textContent=txt;return}typed.innerHTML=`<div role="img" aria-label="${txt}">`+txt.split(" ").map(w=>`<span class="wd">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join(" ")+`</div><i id="caret"></i><button id="send" type="button" aria-label="${T("Senden")}"><svg viewBox="-50 -43.3 100 86.6" aria-hidden="true"><path class="we" d="M50 0L25 43.3H-25L-50 0L-25-43.3H25Z"/><path class="fl" d="M48 0L24 41.5H-24L-48 0L-24-41.5H24Z" stroke-width="3.5" stroke-linejoin="round"/><path class="pf" d="M0 19V-18M-15-4L0-19L15-4" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><svg id="maus" viewBox="0 0 24 32" aria-hidden="true"><path d="M2 2V25L7.8 19.6L11.6 28.6L15.8 26.8L12 18H20Z" fill="#464646" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;$("send").onclick=weiter;
+  chars=[...typed.querySelectorAll(".wd span")].map((e,i)=>({e,a:rnd(i,12.9),b:rnd(i,78.2),c:rnd(i,37.7)}));
+  // Anschlagzeiten wie von Hand: ungleichmässig, nach Wörtern und Sätzen eine kleine Pause
+  let z=.35;const letzte=new Set([...typed.querySelectorAll(".wd")].map(w=>w.lastChild));chars.forEach((c,i)=>{c.t=z;z+=.026+c.a*.045+(letzte.has(c.e)?.05:0)+(/[.!?]/.test(c.e.textContent)?.4:0)});tn=-1};let tz=0,tn=-1,mz=0;tippe();
+// Ablauf: Titel gross, nach links weg, Fenster von unten, tippen, Buchstaben fliegen davon, «Weg!», dann die Frage
+const leak=(R,dt)=>{const kl=cl((R-.509)/.107),P=R<.509?R*1.12:R<.616?.57:Math.min(1,.57+(R-.616)*1.12),N=chars.length,W=innerWidth,H=innerHeight,zeit=$("ask").firstElementChild,x=ss(.13,.27,P),y=1-Math.pow(1-cl((P-.22)/.12),3),p=P<.58?0:.42+(P-.58)*1.77;
+  zeit.style.transform=`translateX(${(-x*x*W*.75).toFixed(1)}px)`;zeit.style.opacity=(1-ss(.35,.95,x)).toFixed(3);typed.style.transform=y<1?`translateY(${((1-y)*H*1.05).toFixed(1)}px)`:"none";
+  // Es tippt von selbst, wer schneller scrollt, holt den Text ein
+  tz=P<.3?0:P>.33?tz+dt:tz;let n=0;while(n<N&&chars[n].t<=tz)n++;n=Math.max(n,Math.floor(ss(.44,.57,P)*N));if(P>.57)n=N;
+  if(n!==tn){tn=n;const b=typed.getBoundingClientRect(),q=chars[Math.min(n,N-1)].e.getBoundingClientRect(),k=$("caret");if(P<.58)k.style.transform=`translate(${((n<N?q.left:q.right+2)-b.left-1).toFixed(1)}px,${(q.top-b.top+q.height*.08).toFixed(1)}px)`}
+  // Senden: Ist der Text fertig, wird der Knopf grün und die Maus kommt von selbst. Beim Weiterscrollen klickt sie, dann fliegt alles davon
+  {const b=$("send"),m=$("maus"),fertig=n>=N&&P>.3;mz=fertig?mz+dt:0;const k=ss(0,1,Math.max(cl((mz-.35)/1.1),cl(kl/.5))),dr=ss(.6,.72,kl)*(1-ss(.76,.9,kl)),we=ss(.68,1,kl);b.classList.toggle("an",fertig);b.style.setProperty("--dr",(1-.13*dr).toFixed(3));b.style.setProperty("--we",(1+.55*we).toFixed(3));b.style.setProperty("--wo",(we?1-we:0).toFixed(3));b.tabIndex=fertig?0:-1;b.style.pointerEvents=P>.6?"none":"auto";
+    const x=b.offsetLeft+b.offsetWidth*.56,y=b.offsetTop+b.offsetHeight*.58,q=1-k;m.style.opacity=fertig?(ss(0,.25,k)*(1-ss(.6,.66,P))).toFixed(3):0;m.style.transform=`translate(${(x-q*W*.16+Math.sin(k*3.14)*24).toFixed(1)}px,${(y+q*H*.34).toFixed(1)}px) scale(${1-.12*dr})`}
+  $("caret").className=P<.3||P>.585?"":n&&n<N?"an":n?"":"an warte";
+  chars.forEach((c,i)=>{
   // f: Flug, m: im Flug wird der Buchstabe zum Sechseck, a: Sechseck verblasst
   const f=cl((p-.42-c.c*.1)/.24),e=f*f*(1.6-.6*f),m=cl((f-.5)/.42),a=cl((p-.68-c.a*.07)/.13);c.e.style.opacity=i<n?1-a*a*(3-2*a):0;c.e.style.setProperty("--b",(1-ss(.15,.75,m)).toFixed(3));c.e.style.setProperty("--s",(ss(.1,1,m)*(1+.25*Math.sin(m*3.1416))).toFixed(3));
   c.e.style.transform=f?`translate(${(e*(60+c.a*W*.62)+a*30).toFixed(1)}px,${(-e*(30+c.b*H*.42)-a*40).toFixed(1)}px) rotate(${(e*(c.a-.3)*400).toFixed(1)}deg)`:""});
-  const g=ss(.82,.91,p);$("ask").firstElementChild.style.opacity=1-ss(.5,.64,p);typed.style.setProperty("--k",(1-ss(.52,.68,p)).toFixed(3));$("gone").style.opacity=g;$("gone").style.transform=`scale(${1.35-.35*g})`};
+  const g=ss(.785,.835,P),f=ss(.865,.91,P);typed.style.setProperty("--k",(1-ss(.52,.68,p)).toFixed(3));$("gone").style.opacity=g>0?1:0;const[w,wer]=$("gone").children;w.style.opacity=g;w.style.transform=`scale(${1.35-.35*g})`;wer.style.opacity=f;wer.style.transform=`translateY(${((1-f)*24).toFixed(1)}px)`};
 
 // Hintergrund: Kamera folgt der Linie, Datenpakete laufen mit
 const cam=$("cam"),woman=$("woman"),halo=$("halo"),NS="http://www.w3.org/2000/svg";
@@ -556,7 +590,7 @@ let hp=0,lp=0;
 let prev=0;
 const frame=n=>{const t=n/1000,dt=Math.min(.05,t-prev||.016);prev=t;camera(t,dt);auftakt(dt);cats(t,dt);roll(t,dt);preis(t,dt);["kontrolle","ehrlich"].forEach((id,i)=>{const r=$(id).getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){sx=SXS[i];synapse(t,dt)}});faq(t,dt);chor(t,dt);demo(t,dt);offen2(t,dt);schluss(dt);ende(t,dt);balken();const h=$("frage").getBoundingClientRect();
   if(h.bottom>0&&h.top<innerHeight){{const q=cl((innerHeight-h.bottom)/(innerHeight*.72)),a=cv.getBoundingClientRect(),b=scene.getBoundingClientRect(),foot=b.bottom-a.top,E=foot+170-q*(foot+190);for(const[e,o]of[[scene,b.top-a.top],[cv,0]]){e.classList.toggle("fade",q>0);if(q>0)e.style.setProperty("--fy",(E-o).toFixed(0)+"px")}}hp+=(story()-hp)*.14;thump=Math.max(0,thump-dt/.65);hero(hp,t)}
-  const k=$("leak").getBoundingClientRect();if(k.top<innerHeight&&k.bottom>0){lp+=(pin($("leak"))-lp)*.2;leak(lp)}
+  const k=$("leak").getBoundingClientRect();if(k.top<innerHeight&&k.bottom>0){lp+=(pin($("leak"))-lp)*.2;leak(lp,dt)}
   requestAnimationFrame(frame)};
 const onScroll=()=>{set(nav,"--pg",scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
   for(const b of bars)if(!("film"in b.dataset))set(b,"--c",1-ss(0,1,"film"in b.dataset?0:"langsam"in b.dataset?enter(b.parentElement,.6,.235):"spaet"in b.dataset?enter(b.parentElement,.42,.235):enter(b.parentElement,.72,.36)));
@@ -786,7 +820,7 @@ const GROSS=[...document.querySelectorAll("#abl strong"),$("zbar")],passeGross=(
 const lk=$("lng").firstElementChild,ll=$("lngl");
 const sprich=l=>{lang=l;document.documentElement.lang=SPRACHEN[l];lk.firstChild.textContent=l==="pt"?"BR-PT":l.toUpperCase();stellen.forEach(([f,a,k,b])=>f(a+T(k)+b));aussen.forEach(([a,p])=>a.href="https://zuraio.ch"+PFAD[l]+p);
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-label",T("Ansicht vergrössern")+": "+b.querySelector("img").alt));
-  tippe();if(JS)titel();$("cap").textContent=T(V[cur][2]);rechne();CK="";passe();passeGross();obw();if(JS)onScroll()};
+  tippe();if(JS)titel();$("cap").textContent=T(V[cur][2]);rechne();CK="";passe();passeGross();obw();mittig();if(JS)onScroll()};
 const waehle=l=>{try{localStorage.setItem("zuraio-lang",l)}catch{}
   // Die Stelle halten, an der man gerade liest
   const S=[...document.querySelectorAll("section")],s=S.find(e=>e.getBoundingClientRect().bottom>innerHeight/2)||S[0],r=s.getBoundingClientRect(),q=(innerHeight/2-r.top)/r.height;sprich(l);const n=s.getBoundingClientRect();scrollBy({top:n.top+q*n.height-innerHeight/2,behavior:"instant"})};
