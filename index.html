@@ -472,12 +472,12 @@ const weiter=()=>{const e=$("leak"),von=scrollY,bis=e.getBoundingClientRect().to
 const tippe=()=>{const txt=T(satz);if(!JS){typed.textContent=txt;return}typed.innerHTML=`<div role="img" aria-label="${txt}">`+txt.split(" ").map(w=>`<span class="wd">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join(" ")+`</div><i id="caret"></i><button id="send" type="button" aria-label="${T("Senden")}"><svg viewBox="-50 -43.3 100 86.6" aria-hidden="true"><path class="we" d="M50 0L25 43.3H-25L-50 0L-25-43.3H25Z"/><path class="fl" d="M48 0L24 41.5H-24L-48 0L-24-41.5H24Z" stroke-width="3.5" stroke-linejoin="round"/><path class="pf" d="M0 19V-18M-15-4L0-19L15-4" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><svg id="maus" viewBox="0 0 24 32" aria-hidden="true"><path d="M2 2V25L7.8 19.6L11.6 28.6L15.8 26.8L12 18H20Z" fill="#464646" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;$("send").onclick=weiter;
   chars=[...typed.querySelectorAll(".wd span")].map((e,i)=>({e,a:rnd(i,12.9),b:rnd(i,78.2),c:rnd(i,37.7)}));
   // Anschlagzeiten wie von Hand: ungleichmässig, nach Wörtern und Sätzen eine kleine Pause
-  let z=.35;const letzte=new Set([...typed.querySelectorAll(".wd")].map(w=>w.lastChild));chars.forEach((c,i)=>{c.t=z;z+=.026+c.a*.045+(letzte.has(c.e)?.05:0)+(/[.!?]/.test(c.e.textContent)?.4:0)});tn=-1};let tz=0,tn=-1,mz=0;tippe();
+  let z=.35;const letzte=new Set([...typed.querySelectorAll(".wd")].map(w=>w.lastChild));chars.forEach((c,i)=>{c.t=z;z+=.026+c.a*.045+(letzte.has(c.e)?.05:0)+(/[.!?]/.test(c.e.textContent)?.4:0)});tn=-1};let tz=0,tn=-1,mz=0,satzFertig=false,drang=0;tippe();
 // Ablauf: Titel gross, nach links weg, Fenster von unten, tippen, Buchstaben fliegen davon, «Weg!», dann die Frage
 const leak=(R,dt)=>{const kl=cl((R-.509)/.107),P=R<.509?R*1.12:R<.616?.57:Math.min(1,.57+(R-.616)*1.12),N=chars.length,W=innerWidth,H=innerHeight,zeit=$("ask").firstElementChild,x=ss(.13,.27,P),y=1-Math.pow(1-cl((P-.22)/.12),3),p=P<.58?0:.42+(P-.58)*1.77;
   zeit.style.transform=`translateX(${(-x*x*W*.75).toFixed(1)}px)`;zeit.style.opacity=(1-ss(.35,.95,x)).toFixed(3);typed.style.transform=y<1?`translateY(${((1-y)*H*1.05).toFixed(1)}px)`:"none";
   // Es tippt von selbst, wer schneller scrollt, holt den Text ein
-  tz=P<.3?0:P>.33?tz+dt:tz;let n=0;while(n<N&&chars[n].t<=tz)n++;n=Math.max(n,Math.floor(ss(.44,.57,P)*N));if(P>.57)n=N;
+  tz=P<.3?0:P>.33?tz+dt*(performance.now()-drang<500?2.6:1):tz;satzFertig=tn>=N;let n=0;while(n<N&&chars[n].t<=tz)n++;n=Math.max(n,Math.floor(ss(.44,.57,P)*N));if(P>.57)n=N;
   if(n!==tn){tn=n;const b=typed.getBoundingClientRect(),q=chars[Math.min(n,N-1)].e.getBoundingClientRect(),k=$("caret");if(P<.58)k.style.transform=`translate(${((n<N?q.left:q.right+2)-b.left-1).toFixed(1)}px,${(q.top-b.top+q.height*.08).toFixed(1)}px)`}
   // Senden: Ist der Text fertig, wird der Knopf grün und die Maus kommt von selbst. Beim Weiterscrollen klickt sie, dann fliegt alles davon
   {const b=$("send"),m=$("maus"),fertig=n>=N&&P>.3;mz=fertig?mz+dt:0;const k=ss(0,1,Math.max(cl((mz-.35)/1.1),cl(kl/.5))),dr=ss(.6,.72,kl)*(1-ss(.76,.9,kl)),we=ss(.68,1,kl);b.classList.toggle("an",fertig);b.style.setProperty("--dr",(1-.13*dr).toFixed(3));b.style.setProperty("--we",(1+.55*we).toFixed(3));b.style.setProperty("--wo",(we?1-we:0).toFixed(3));b.tabIndex=fertig?0:-1;b.style.pointerEvents=P>.6?"none":"auto";
@@ -591,7 +591,7 @@ let prev=0;
 const frame=n=>{const t=n/1000,dt=Math.min(.05,t-prev||.016);prev=t;camera(t,dt);auftakt(dt);cats(t,dt);roll(t,dt);preis(t,dt);["kontrolle","ehrlich"].forEach((id,i)=>{const r=$(id).getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){sx=SXS[i];synapse(t,dt)}});faq(t,dt);chor(t,dt);demo(t,dt);offen2(t,dt);schluss(dt);ende(t,dt);balken();const h=$("frage").getBoundingClientRect();
   if(h.bottom>0&&h.top<innerHeight){{const q=cl((innerHeight-h.bottom)/(innerHeight*.72)),a=cv.getBoundingClientRect(),b=scene.getBoundingClientRect(),foot=b.bottom-a.top,E=foot+170-q*(foot+190);for(const[e,o]of[[scene,b.top-a.top],[cv,0]]){e.classList.toggle("fade",q>0);if(q>0)e.style.setProperty("--fy",(E-o).toFixed(0)+"px")}}hp+=(story()-hp)*.14;thump=Math.max(0,thump-dt/.65);hero(hp,t)}
   const k=$("leak").getBoundingClientRect();if(k.top<innerHeight&&k.bottom>0){lp+=(pin($("leak"))-lp)*.2;leak(lp,dt)}
-  requestAnimationFrame(frame)};
+  lenke(dt);requestAnimationFrame(frame)};
 const onScroll=()=>{set(nav,"--pg",scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
   for(const b of bars)if(!("film"in b.dataset))set(b,"--c",1-ss(0,1,"film"in b.dataset?0:"langsam"in b.dataset?enter(b.parentElement,.6,.235):"spaet"in b.dataset?enter(b.parentElement,.42,.235):enter(b.parentElement,.72,.36)));
   for(const[e,a,b]of parts)set(e,"--e",ease(enter(e,a,b)));
@@ -828,6 +828,45 @@ const auf2=v=>{ll.hidden=!v;lk.setAttribute("aria-expanded",v)};lk.onclick=()=>{
 $("lng").onkeydown=e=>{const B=[...ll.children],i=B.indexOf(document.activeElement);if(e.key==="Escape"){auf2(false);lk.focus()}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();auf2(true);B[(i+(e.key==="ArrowDown"?1:i<0?0:-1)+B.length)%B.length].focus()}};ll.addEventListener("click",()=>{auf2(false);lk.focus({preventScroll:true})});m.addEventListener("toggle",()=>{if(m.open)auf2(false)});
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>waehle(b.dataset.lang));
 sprich(lang);document.fonts?.ready.then(()=>{passe();passeGross();obw()});
+// Scrollen: Rad, Finger und Tasten bewegen die Seite mit begrenztem Tempo. An wichtigen Stellen hält sie kurz,
+// bis der Inhalt lange genug zu sehen war. Wer langsam scrollt, hat die Zeit schon verbracht und merkt nichts davon.
+// Sprünge über Menü, Knöpfe und Bildlaufleiste sowie der Weg zurück bleiben frei.
+// [Bereich, ab, Halt, Sekunden oder Bedingung], ab und Halt als Anteil des Bereichs
+// Auf schmalen Bildschirmen stehen die zwei Rechnungen untereinander und halten einzeln
+const lang2=()=>pr.offsetHeight>innerHeight*3;
+const TEMPO=1.6,TEMPO_ZURUECK=3.2,PAUSE=.85;
+const HALTE=[["frage",0,.1,1.3],["frage",.42,.53,2],["frage",.86,.96,2],
+ ["leak",-.02,.11,1.6],["leak",.3,.392,()=>satzFertig],["leak",.4,.55,()=>mz>1.5],["leak",.84,.862,.7],["leak",.92,.975,1.5],
+ ["auftakt",-.02,.1,.8],["auftakt",.32,.45,1.3],["auftakt",.8,.98,2.4],
+ ...[0,1,2,3,4,5,6].map(i=>["loesung",(i+.05)/7,(i+.8)/7,1.1]),
+ ["kategorien",0,.14,1.8],["kategorien",.3,.42,1.8],["kategorien",.58,.7,1.8],["kategorien",.88,.985,2],
+ ["film",0,.08,1.8],...[1,2,3,4,5].map(n=>["film",(n-.04)/SPAN,(n+.54)/SPAN,n>1?1.9:.8]),["film",.93,.98,1.2],
+ ["pk",.55,.84,1.8],["pr",.4,.93,2.4,()=>!lang2()],["pr",.24,.38,2.4,lang2],["pr",.94,1,1.8,lang2],["kunden",.5,.92,2.2],
+ ["film2",.02,.09,1.3],["film2",.2,.232,.6],["film2",.34,.408,2.8],...[0,1,2,3,4,5].map(i=>["film2",(5.18+i)/11.75,(5.77+i)/11.75,2.2]),["film2",.955,.985,1.2],
+ ["team",.47,.55,.6],["team",.92,.985,1.8],
+ ...[1.6,1.6,1.8,1.4].map((z,n)=>["demo",(n+.02)*.19,(n+.56)*.19,z]),["demo",.89,.94,1.2],
+ ["offen",.4,.52,1.6],["offen",.86,.97,1],["zustage",.7,.88,1.2],["termin",-.1,.05,2],["seite",-.12,0,1.4,()=>seite.offsetHeight>innerHeight*1.05]].map(([id,a,b,z,nur])=>({e:$(id),id,a,b,z,nur,t:0,ya:0,yb:0}));
+let hKey="",ziel=0,ort=0,eigen=-1,aktiv=false,sanft=9;
+const messeHalte=()=>{const k=innerWidth+"x"+innerHeight+"x"+document.documentElement.scrollHeight;if(k===hKey)return;hKey=k;const n=NAV(),vh=innerHeight;
+  HALTE.forEach(h=>{if(h.nur&&!h.nur()){h.ya=h.yb=-99;return}const r=h.e.getBoundingClientRect(),o=r.top+scrollY,weg=h.id==="seite"?vh:h.id==="pk"?r.height-pkIn.offsetHeight:h.id==="termin"?r.height-seite.offsetHeight:r.height-vh+n,o2=h.id==="termin"?o+seite.offsetHeight-vh:o-n;h.ya=o2+h.a*weg;h.yb=o2+h.b*weg})};
+const offenH=h=>typeof h.z==="number"?h.t>=h.z*PAUSE:h.z()||h.t>7;
+const schub=(d,s)=>{const now=scrollY,vh=innerHeight;if(!aktiv||Math.abs(now-eigen)>2){ort=now;ziel=now}
+  if(Math.sign(d)!==Math.sign(ziel-ort))ziel=ort;ziel=cl(ziel+d,ort-vh*1.1,ort+vh*.8);ziel=cl(ziel,0,document.documentElement.scrollHeight-vh);sanft=s;aktiv=true;eigen=now;if(d>0)drang=performance.now()};
+const lenke=dt=>{if(!JS)return;messeHalte();const y=scrollY,vh=innerHeight;for(const h of HALTE)if(y>=h.ya-2&&y<=h.yb+3)h.t+=dt;
+  if(!aktiv)return;if(Math.abs(y-eigen)>2){aktiv=false;return}
+  // Die nächste Stelle, die noch nicht lange genug zu sehen war, hält auf
+  if(ziel>ort)for(const h of HALTE)if(h.yb>=ort-2&&h.yb<ziel&&!offenH(h))ziel=Math.max(ort,h.yb);
+  const d=(ziel-ort)*(1-Math.exp(-dt*sanft)),m=vh*dt*(d<0?TEMPO_ZURUECK:TEMPO);ort+=cl(d,-m,m);if(Math.abs(ziel-ort)<.4)ort=ziel;
+  scrollTo({top:ort,behavior:"instant"});eigen=scrollY;if(ort===ziel&&!finger)aktiv=false};
+let finger=null;
+if(JS){const frei=e=>document.querySelector("dialog[open]")||e.target.closest?.("input,select,textarea,dialog,#lngl");
+  addEventListener("wheel",e=>{if(e.ctrlKey||e.defaultPrevented||!e.cancelable||frei(e)||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();schub(e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),9)},{passive:false});
+  addEventListener("touchstart",e=>{finger=null;if(e.touches.length>1||frei(e))return;const p=e.touches[0];finger={x:p.clientX,y:p.clientY,ly:p.clientY,t:performance.now(),v:0,an:0};aktiv=false},{passive:true});
+  addEventListener("touchmove",e=>{const f=finger;if(!f||e.touches.length>1){finger=null;return}const p=e.touches[0],dx=p.clientX-f.x,dy=p.clientY-f.y;
+    if(!f.an){if(Math.hypot(dx,dy)<4)return;if(Math.abs(dx)>Math.abs(dy)||dy>0&&scrollY<=0||!e.cancelable){finger=null;return}f.an=1}
+    if(e.cancelable)e.preventDefault();const n=performance.now(),d=f.ly-p.clientY;f.v=mix(f.v,d/Math.max(8,n-f.t),.4);f.t=n;f.ly=p.clientY;schub(d,24)},{passive:false});
+  const los=()=>{const f=finger;finger=null;if(f?.an&&performance.now()-f.t<90&&Math.abs(f.v)>.12)schub(f.v*420,5)};addEventListener("touchend",los,{passive:true});addEventListener("touchcancel",()=>finger=null,{passive:true});
+  addEventListener("keydown",e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||frei(e))return;const k=e.key,s=innerHeight*.8,d=k==="ArrowDown"?110:k==="ArrowUp"?-110:k==="PageDown"?s:k==="PageUp"?-s:k===" "&&!e.target.closest("button,a,[role=tab]")?(e.shiftKey?-s:s):0;if(d){e.preventDefault();schub(d,8)}})}
 }
 </script>
 </body>
